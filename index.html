@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyTrack — Облік фінансів</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">💰 Копійка до копійки </div>
+        <nav>
+            <a href="#dashboard">Головна</a>
+            <a href="#transactions">Операції</a>
+            <a href="#analytics">Аналітика</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Мої фінанси</h1>
+            <p>Контролюй доходи та витрати в одному місці.</p>
+        </section>
+
+        <section class="dashboard" id="dashboard">
+
+            <div class="card balance">
+                <p>Загальний баланс</p>
+                <h2 id="balance">0 ₴</h2>
+            </div>
+
+            <div class="card income">
+                <p>Доходи</p>
+                <h2 id="income">0 ₴</h2>
+            </div>
+
+            <div class="card expense">
+                <p>Витрати</p>
+                <h2 id="expense">0 ₴</h2>
+            </div>
+
+        </section>
+
+        <section class="card form-card">
+            <h2>Додати операцію</h2>
+
+            <form id="transactionForm">
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Назва операції"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Сума у гривнях"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <select id="type">
+                    <option value="income">Дохід</option>
+                    <option value="expense">Витрата</option>
+                </select>
+
+                <select id="category">
+                    <option value="Інше">Інше</option>
+                    <option value="Продукти">Продукти</option>
+                    <option value="Транспорт">Транспорт</option>
+                    <option value="Навчання">Навчання</option>
+                    <option value="Розваги">Розваги</option>
+                    <option value="Зарплата">Зарплата</option>
+                </select>
+
+                <button type="submit">Додати операцію</button>
+
+            </form>
+        </section>
+
+        <section class="card transactions" id="transactions">
+            <h2>Історія операцій</h2>
+            <div id="transactionList">
+                <p>Операцій поки немає.</p>
+            </div>
+        </section>
+
+       <section class="card" id="analytics">
+    <h2>Аналітика витрат</h2>
+    <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 MoneyTrack | Навчальний проєкт</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
